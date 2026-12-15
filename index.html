@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Beautiful Morning</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #030711;
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 20%, #142d52 0%, transparent 45%),
+      linear-gradient(150deg, #02040a, #07172e, #02040a);
+    z-index: -2;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#8bbcff 1px, transparent 1px);
+    background-size: 90px 90px, 140px 140px;
+    background-position: 10px 20px, 50px 70px;
+    opacity: .35;
+    animation: twinkle 5s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; }
+    to { opacity: .5; }
+}
+
+/* INTRO */
+
+#intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    transition: opacity 1s, transform 1s;
+}
+
+#intro.hide {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+}
+
+.rose {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 25px auto;
+    animation: bloom 3s ease-in-out infinite alternate;
+}
+
+.petal {
+    position: absolute;
+    width: 48px;
+    height: 65px;
+    left: 36px;
+    top: 27px;
+    border-radius: 70% 30% 65% 35%;
+    background: linear-gradient(135deg, #344052, #050609 65%);
+    transform-origin: bottom center;
+    box-shadow: inset 2px 2px 7px #66758b;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-12px); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-12px); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-12px); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-12px); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-12px); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-12px); }
+
+.rose-center {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: radial-gradient(circle, #52627a, #050609 75%);
+    border-radius: 50%;
+    top: 44px;
+    left: 44px;
+    box-shadow: 0 0 15px #31588e;
+}
+
+@keyframes bloom {
+    from { transform: scale(.85) rotate(-8deg); }
+    to { transform: scale(1.08) rotate(8deg); }
+}
+
+.intro-title {
+    font-size: clamp(35px, 8vw, 65px);
+    letter-spacing: 4px;
+    font-weight: normal;
+    text-shadow: 0 0 20px #477fc7;
+}
+
+.intro-title span {
+    color: #75aaff;
+}
+
+.subtitle {
+    color: #aebed5;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+button {
+    margin-top: 35px;
+    padding: 14px 32px;
+    border: 1px solid #719bda;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .4s;
+}
+
+button:hover {
+    background: #17345c;
+    box-shadow: 0 0 25px #416da9;
+    transform: translateY(-3px);
+}
+
+/* MAIN CARD */
+
+#card {
+    display: none;
+    min-height: 100vh;
+    padding: 45px 20px;
+    animation: appear 1.5s ease forwards;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    border: 1px solid rgba(128, 171, 230, .35);
+    border-radius: 22px;
+    padding: 35px 25px;
+    background: rgba(3, 9, 20, .76);
+    box-shadow: 0 0 50px rgba(40, 92, 160, .17);
+    position: relative;
+}
+
+.small-rose {
+    font-size: 35px;
+    color: #a6c7f5;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 58px);
+    font-weight: normal;
+    color: #e8efff;
+    text-shadow: 0 0 20px #477fc7;
+}
+
+h1 span {
+    color: #78aaff;
+    font-style: italic;
+}
+
+.line {
+    width: 100px;
+    height: 1px;
+    background: #8bb9ff;
+    margin: 25px auto;
+}
+
+.greeting {
+    font-size: 17px;
+    color: #a9c3e9;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* WRITING SPACE */
+
+.note {
+    margin: 35px auto 20px;
+    text-align: left;
+    min-height: 320px;
+    padding: 25px;
+    border: 1px solid rgba(133, 172, 226, .3);
+    border-radius: 15px;
+    background: rgba(12, 24, 43, .55);
+}
+
+.note textarea {
+    width: 100%;
+    min-height: 280px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #e3eaff;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.note textarea::placeholder {
+    color: #7185a5;
+    font-style: italic;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #91b8f5;
+    font-style: italic;
+    font-size: 17px;
+}
+
+footer {
+    margin-top: 35px;
+    color: #657b9d;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* FLOATING PETALS */
+
+.petal-float {
+    position: fixed;
+    top: -30px;
+    color: #526783;
+    opacity: .6;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<!-- INTRO SCREEN -->
+
+<section id="intro">
+
+    <div class="rose">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="rose-center"></div>
+    </div>
+
+    <h1 class="intro-title">
+        Good <span>Morning</span>
+    </h1>
+
+    <p class="subtitle">
+        A LITTLE SOMETHING FOR SOMEONE SPECIAL
+    </p>
+
+    <button onclick="openCard()">
+        OPEN YOUR GREETING ♡
+    </button>
+
+</section>
+
+<!-- MAIN GREETING -->
+
+<section id="card">
+
+    <div class="container">
+
+        <div class="small-rose">❀</div>
+
+        <h1>
+            Good <span>Morning</span>
+        </h1>
+
+        <div class="line"></div>
+
+        <p class="greeting">
+            May your day be as beautiful as your heart.
+        </p>
+
+        <div class="note">
+
+            <textarea
+                placeholder="Selamat pagi, sayang, apa kabarmu? Sudah pagi. 
+Saya baru saja menemukan cara untuk menulisnya dalam bahasa Indonesia. Bagaimanapun, semoga harimu menyenangkan.
+ Semoga kamu menjalani hari dengan bahagia, senyum paling cocok untukmu. Dan jangan lupa untuk makan obat-obatanmu terlalu sayang. Sedikit kata untukmu cintaku.
+ Byeee "
+            ></textarea>
+
+        </div>
+
+        <div class="signature">
+            With warmth, ♡
+        </div>
+
+        <footer>
+            A MORNING MADE A LITTLE MORE SPECIAL
+        </footer>
+
+    </div>
+
+</section>
+
+<script>
+
+function openCard() {
+
+    document.getElementById("intro").classList.add("hide");
+
+    setTimeout(() => {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("card").style.display = "block";
+    }, 900);
+
+}
+
+// Falling petals
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal-float";
+    petal.innerHTML = "✿";
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration =
+        (6 + Math.random() * 8) + "s";
+
+    petal.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 15000);
+}
+
+setInterval(createPetal, 800);
+
+</script>
+
+</body>
+</html>
